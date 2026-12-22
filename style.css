@@ -1,0 +1,59 @@
+/* Чикатуев. Карусель книг */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }   /* листание пальцем не уводит со страницы */
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+input { font: inherit; color: inherit; }
+input::-webkit-date-and-time-value { text-align: left; }
+.file { position: relative; cursor: pointer; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { outline: 3px solid currentColor; outline-offset: 2px; }
+#zoom { margin: auto; padding: 0; border: 0; background: none; }
+#zoom img { display: block; max-width: 94vw; max-height: 88dvh; }
+#zoom::backdrop { background: rgb(0 0 0 / .8); }
+:root { --night: #34163d; --plum: #5a2b63; --peach: #ffc9b0; }
+body { font: 400 18px/1.4 Philosopher, sans-serif; color: #fff; background: var(--night); }
+section { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(18px + env(safe-area-inset-top)) 20px calc(8px + env(safe-area-inset-bottom)); }
+header { text-align: center; }
+h1 { font-size: 29px; font-weight: 700; }
+.sub { min-height: 44px; display: flex; justify-content: center; align-items: center; gap: 14px; color: #e3c5de; }
+#toggleCount { min-height: 44px; border: 0; background: none; padding: 0; font-size: 16px; text-decoration: underline; }
+#reel { flex: 1; display: flex; gap: 16px; margin: 10px -20px 0; padding: 8px 14%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+#reel::-webkit-scrollbar { display: none; }
+.page { flex: 0 0 100%; min-height: 380px; scroll-snap-align: center; border: 0; border-radius: 18px; padding: 26px 22px; text-align: left; color: var(--night); display: flex; flex-direction: column; overflow: hidden; background: var(--paper); }
+.page img { width: calc(100% + 44px); height: 210px; object-fit: cover; margin: -26px -22px 18px; }
+.page b { font-size: 38px; line-height: 1.08; font-weight: 700; hyphens: auto; overflow-wrap: anywhere; }
+.page .long { font-size: 26px; }
+.page span { margin-top: auto; }
+.page strong { font-weight: 700; font-size: 20px; }
+#dots { display: flex; justify-content: center; gap: 8px; height: 40px; align-items: center; }
+#dots i { width: 9px; height: 9px; border-radius: 50%; background: #8c5a8a; transition: scale .2s; }
+#dots .now { background: var(--peach); scale: 1.5; }
+#new { min-height: 58px; border: 0; border-radius: 29px; background: var(--peach); color: var(--night); font-weight: 700; font-size: 19px; }
+#empty { margin: auto; text-align: center; }
+footer { text-align: center; padding: 14px 0 6px; font-size: 15px; color: #e3c5de; }
+.bar, .turn { display: flex; align-items: center; justify-content: space-between; }
+.bar button { min-height: 46px; min-width: 46px; border: 0; background: none; font-size: 30px; }
+#back { font-size: 18px; padding: 0; color: var(--peach); }
+button:disabled { opacity: .35; }
+form { display: grid; gap: 16px; margin-top: 8px; }
+.cover { height: 200px; border-radius: 18px; background: var(--plum); display: grid; place-items: center; overflow: hidden; }
+.cover button { width: 100%; height: 200px; padding: 0; border: 0; background: none; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.title, .when label { display: grid; gap: 6px; color: #e3c5de; min-width: 0; }
+.title input, .when input { width: 100%; height: 54px; border: 0; border-radius: 14px; padding: 0 16px; background: var(--plum); color: #fff; font-size: 19px; color-scheme: dark; }
+.title input::placeholder { color: #d3b0cf; }
+.when { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
+.read { display: flex; justify-content: space-between; align-items: center; flex-direction: row-reverse; min-height: 48px; font-size: 20px; }
+/* Переключатель вместо обычного флажка */
+.read input { appearance: none; -webkit-appearance: none; width: 60px; height: 34px; border-radius: 17px; background: #8c5a8a; position: relative; transition: background .2s; }
+.read input::after { content: ''; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .2s; }
+.read input:checked { background: var(--peach); }
+.read input:checked::after { translate: 26px; background: var(--night); }
+.shoot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.file { min-height: 50px; display: grid; place-items: center; border: 1px solid #c48fbe; border-radius: 25px; font-size: 16px; }
+#report { min-height: 58px; border: 0; border-radius: 29px; background: var(--peach); color: var(--night); font-weight: 700; }
+#delete { min-height: 46px; border: 0; background: none; color: #ffb3bd; }
